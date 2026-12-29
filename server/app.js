@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
+import notFoundMiddleware from "./middleware/notFoundMiddleware.js";
+import errorMiddleware from "./middleware/errorMiddleware.js";
 
 const app = express();
 
@@ -29,5 +31,11 @@ app.get("/api/health", (req, res) => {
     message: "TaskFlow AI backend is running",
   });
 });
+
+// Handle unknown routes
+app.use(notFoundMiddleware);
+
+// Centralized error handler
+app.use(errorMiddleware);
 
 export default app;
